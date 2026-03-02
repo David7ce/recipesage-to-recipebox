@@ -88,22 +88,22 @@ output/
 
 ### RecipeSage → RTK
 
-| Field | RecipeSage | RTK |
-|-------|-----------|-----|
-| Recipe name | `name` | `title` |
-| Description | `description` | `description` |
-| Preparation time | `prepTime` | `preparationTime` (PT30M → "30") |
-| Cooking time | `cookTime` | `cookingTime` (parsed from ISO format) |
-| Total time | `totalTime` | `totalTime` (parsed from ISO format) |
-| Servings | `recipeYield` | `quantity` |
-| Ingredients list | `recipeIngredient[]` | `ingredients` (newline-joined) |
-| Steps | `recipeInstructions[]` | `instructions` (paragraph-joined) |
-| Source URL | `isBasedOn` | `url` |
-| Recipe images | `image[]` | `originalPicture` + downloaded files in `pictures[]` |
-| Rating | `aggregateRating.ratingValue` | `rating` |
-| Modified date | `datePublished` | `lastModifiedDate` (ISO format) |
-| Unique ID | `identifier` | `uuid` (reused) |
-| Author notes | `comment[0].text` | `notes` |
+| Field            | RecipeSage                    | RTK                                                  |
+|------------------|-------------------------------|------------------------------------------------------|
+| Recipe name      | `name`                        | `title`                                              |
+| Description      | `description`                 | `description`                                        |
+| Preparation time | `prepTime`                    | `preparationTime` (PT30M → "30")                     |
+| Cooking time     | `cookTime`                    | `cookingTime` (parsed from ISO format)               |
+| Total time       | `totalTime`                   | `totalTime` (parsed from ISO format)                 |
+| Servings         | `recipeYield`                 | `quantity`                                           |
+| Ingredients list | `recipeIngredient[]`          | `ingredients` (newline-joined)                       |
+| Steps            | `recipeInstructions[]`        | `instructions` (paragraph-joined)                    |
+| Source URL       | `isBasedOn`                   | `url`                                                |
+| Recipe images    | `image[]`                     | `originalPicture` + downloaded files in `pictures[]` |
+| Rating           | `aggregateRating.ratingValue` | `rating`                                             |
+| Modified date    | `datePublished`               | `lastModifiedDate` (ISO format)                      |
+| Unique ID        | `identifier`                  | `uuid` (reused)                                      |
+| Author notes     | `comment[0].text`             | `notes`                                              |
 
 ### RecipeCategory Mapping Strategy
 
@@ -127,13 +127,13 @@ No labels   → If a recipe has no category and/or no tags,
 
 #### Emoji Code Reference
 
-| Emoji | Meaning | Type | Examples |
-|-------|---------|------|----------|
-| 🍛 | Culinary Category | Tag | carnes, pescado, verduras |
-| 🏷️ | Cooking Style | Tag | casero, rápido, saludable |
-| 🗺️ | Geographic Region | Tag | española, italiana, mexicana |
-| 🍽️ | Dish Type | Category | principal, postre, starter |
-| 🔧 | Cooking Technique | Tag | guisado, al horno, frito |
+| Emoji | Meaning           | Type     | Examples                     |
+|-------|-------------------|----------|------------------------------|
+| 🍛    | Culinary Category | Tag      | carnes, pescado, verduras    |
+| 🏷️    | Cooking Style     | Tag      | casero, rápido, saludable    |
+| 🗺️    | Geographic Region | Tag      | española, italiana, mexicana |
+| 🍽️    | Dish Type         | Category | principal, postre, starter   |
+| 🔧    | Cooking Technique | Tag      | guisado, al horno, frito     |
 
 ## Error Handling
 

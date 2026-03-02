@@ -9,7 +9,7 @@ import { v4 as uuidv4 } from 'uuid';
 import AdmZip from 'adm-zip';
 
 // Configuration
-const DEFAULT_INPUT_FILE = 'input-recipesage.json';
+const DEFAULT_INPUT_FILE = 'input-recipesage.json.jsonld'; // Also supports .jsonld extension
 const DEFAULT_OUTPUT_DIR = '.';
 const RTK_FOLDER_NAME = 'output-myrecipebox';
 const CATEGORY_PREFIX = '🍽️';
@@ -62,6 +62,33 @@ function normalizeKey(value) {
 }
 
 /**
+ * Capitalize first letter of each word
+ * @param {string} text
+ * @returns {string}
+ */
+function capitalizeWords(text) {
+    if (typeof text !== 'string') return '';
+    return text.split(' ')
+        .map(word => {
+            if (word.length === 0) return word;
+            // Check if the word starts with an emoji or special character
+            const firstLetter = word.charAt(0);
+            if (/[a-záéíóúñü]/i.test(firstLetter)) {
+                return firstLetter.toUpperCase() + word.slice(1).toLowerCase();
+            }
+            // If starts with emoji/special char, capitalize the next letter
+            const match = word.match(/^([^a-záéíóúñü]+)([a-záéíóúñü].*)$/i);
+            if (match) {
+                const prefix = match[1];
+                const rest = match[2];
+                return prefix + rest.charAt(0).toUpperCase() + rest.slice(1).toLowerCase();
+            }
+            return word;
+        })
+        .join(' ');
+}
+
+/**
  * Remove known emoji prefix from label
  * @param {string} label
  * @returns {string}
@@ -105,13 +132,14 @@ function classifyLabels(labels) {
         const raw = label.trim();
         if (!raw) continue;
 
-        const cleanTitle = stripEmojiPrefix(raw);
-        if (!cleanTitle) continue;
+        // Keep emojis and capitalize
+        const capitalizedTitle = capitalizeWords(raw);
+        if (!capitalizedTitle) continue;
 
         if (raw.startsWith(CATEGORY_PREFIX)) {
-            categoryCandidates.push(cleanTitle);
+            categoryCandidates.push(capitalizedTitle);
         } else {
-            tagCandidates.push(cleanTitle);
+            tagCandidates.push(capitalizedTitle);
         }
     }
 
@@ -365,43 +393,43 @@ async function convertRecipeSageToRTK(inputPath, outputDir) {
     const { categories, tags } = extractEntities(rtkRecipes);
     console.log(`✅ Found ${categories.length} categories and ${tags.length} tags\n`);
 
-    // Write JSON files
+    // Write JSON files (minified)
     console.log('💾 Writing JSON files...');
 
     await fs.writeFile(
         path.join(rtkDir, 'tags.json'),
-        JSON.stringify(tags, null, 4)
+        JSON.stringify(tags)
     );
     console.log('✅ tags.json');
 
     await fs.writeFile(
         path.join(rtkDir, 'categories.json'),
-        JSON.stringify(categories, null, 4)
+        JSON.stringify(categories)
     );
     console.log('✅ categories.json');
 
     await fs.writeFile(
         path.join(rtkDir, 'calendar.json'),
-        JSON.stringify([], null, 4)
+        JSON.stringify([])
     );
     console.log('✅ calendar.json');
 
     await fs.writeFile(
         path.join(rtkDir, 'shopping.json'),
-        JSON.stringify([], null, 4)
+        JSON.stringify([])
     );
     console.log('✅ shopping.json');
 
     await fs.writeFile(
         path.join(rtkDir, 'recipes_0.json'),
-        JSON.stringify(rtkRecipes, null, 4)
+        JSON.stringify(rtkRecipes)
     );
     console.log('✅ recipes_0.json');
 
     // Create ZIP archive
     console.log('\n📦 Creating ZIP archive...');
     const zip = new AdmZip();
-    zip.addLocalFolder(rtkDir, RTK_FOLDER_NAME);
+    zip.addLocalFolder(rtkDir);
 
     const zipPath = path.join(outputDir, 'output-myrecipebox.rtk');
     zip.writeZip(zipPath);
