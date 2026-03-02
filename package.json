@@ -1,0 +1,23 @@
+{
+  "name": "recipesage-to-rtk-converter",
+  "version": "1.0.0",
+  "description": "Convert RecipeSage JSON exports to My RecipeBox RTK format",
+  "main": "convert.js",
+  "type": "module",
+  "scripts": {
+    "convert": "node convert.js"
+  },
+  "dependencies": {
+    "uuid": "^10.0.0",
+    "adm-zip": "^0.5.10"
+  },
+  "devDependencies": {},
+  "keywords": [
+    "recipe",
+    "converter",
+    "recipesage",
+    "myrecipebox"
+  ],
+  "author": "",
+  "license": "MIT"
+}
